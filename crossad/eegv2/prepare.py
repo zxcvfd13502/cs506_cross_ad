@@ -35,7 +35,7 @@ import yaml
 
 from crossad.paired.paired_audit import eeg_index
 from crossad.paired.paired_eeg_features import clean_epochs
-from crossad.preprocess.prepare_brainlat_eeg import BANDS, data_status, ensure_positions, harmonize, \
+from crossad.preprocess.eeg_common import BANDS, data_status, ensure_positions, harmonize, \
     load_continuous, subject_key
 from crossad.pretrain.pretrain_cohorts import eeg_header
 

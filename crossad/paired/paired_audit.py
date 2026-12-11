@@ -34,7 +34,7 @@ import re
 import pandas as pd
 import yaml
 
-from crossad.preprocess.prepare_brainlat_eeg import data_status, subject_key
+from crossad.preprocess.eeg_common import data_status, subject_key
 
 
 def load_cfg(path):

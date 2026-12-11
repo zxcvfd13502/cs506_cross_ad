@@ -1,12 +1,13 @@
 """
 HTML report for the EEG v2 experiments (bigger EEG pool, site harmonisation, extended
-features, CNN encoders) in the same style as the model-1 report.
+features, CNN encoders) (self-contained HTML).
 Reads only aggregate tables in results/eegv2/{features,cnn_sup,cnn_ssl}; writes
 <report_dir>/eegv2_fusion_report.html.
 
   python -m crossad.reports.make_eegv2_report --config configs/eegv2_config.yaml [--findings findings.html]
 """
 import argparse
+import html
 import json
 import os
 
@@ -14,7 +15,72 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from crossad.reports.make_pretrain_report import CSS, esc, f3, table
+# ------------------------------------------------------------------ HTML helpers
+CSS = """
+:root{color-scheme:light;--surface:#fcfcfb;--panel:#f4f3ef;--border:#dedcd5;
+--text-primary:#0b0b0b;--text-secondary:#52514e;--text-muted:#7a7873;--grid:#e6e4de;
+--series-1:#2a78d6;--series-2:#eb6834;--series-3:#1baf7a;--accent:#2a78d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+--surface:#1a1a19;--panel:#232321;--border:#3a3936;--text-primary:#f0efec;
+--text-secondary:#c3c2b7;--text-muted:#94928a;--grid:#302f2c;
+--series-1:#3987e5;--series-2:#d95926;--series-3:#199e70;--accent:#3987e5}}
+:root[data-theme="dark"]{color-scheme:dark;--surface:#1a1a19;--panel:#232321;
+--border:#3a3936;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#94928a;
+--grid:#302f2c;--series-1:#3987e5;--series-2:#d95926;--series-3:#199e70;--accent:#3987e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--text-primary);
+font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 10px;
+padding-top:12px;border-top:1px solid var(--border)}h3{font-size:15px;margin:22px 0 6px}
+p,li{color:var(--text-secondary)}.sub{color:var(--text-muted);margin:0 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--text-muted)}
+.box{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.tw{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;
+font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--text-muted);font-weight:600}
+tr.main td{font-weight:650}td.l,th.l{text-align:left;white-space:normal;min-width:120px}code{font-size:12.5px;background:var(--panel);padding:1px 4px;
+border-radius:4px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;
+margin-right:6px;vertical-align:middle}.legend{display:flex;flex-wrap:wrap;gap:16px;
+font-size:13px;color:var(--text-secondary);margin:6px 0}
+svg text{fill:var(--text-secondary);font:12px system-ui,sans-serif}
+svg .t{fill:var(--text-primary);font-weight:600}svg .m{fill:var(--text-muted);font-size:11px}
+#tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--border);
+border-radius:6px;padding:6px 9px;font-size:12.5px;display:none;color:var(--text-primary);
+box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hit{fill:transparent;cursor:default}
+"""
+
+
+def esc(x):
+    return html.escape(str(x))
+
+
+def table(df, fmt=None, main_rows=()):
+    fmt = fmt or {}
+    txt = {c for c in df.columns if df[c].dtype == object and not
+           df[c].astype(str).str.match(r"^[\s+\-−\d.,±\[\]%]*$").all()}
+    h = "<div class='tw'><table><tr>" + "".join(
+        f"<th{' class=l' if c in txt else ''}>{esc(c)}</th>" for c in df.columns)
+    h += "</tr>"
+    for _, r in df.iterrows():
+        cls = " class='main'" if r.iloc[0] in main_rows else ""
+        cells = []
+        for c in df.columns:
+            v = r[c]
+            cells.append(f"<td{' class=l' if c in txt else ''}>{esc(fmt[c](v) if c in fmt and pd.notna(v) else ('' if pd.isna(v) else v))}</td>")
+        h += f"<tr{cls}>" + "".join(cells) + "</tr>"
+    return h + "</table></div>"
+
+
+def f3(v):
+    return f"{v:.3f}"
+
+
 
 MIN_CELL = 2   # single-person groups would publish one participant's values: counts only
 

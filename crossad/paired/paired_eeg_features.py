@@ -2,7 +2,7 @@
 EEG branch features for the paired cohort: clean epochs -> region-level spectral power ->
 one vector per visit.
 
-Per recording (harmonisation shared with prepare_brainlat_eeg.py):
+Per recording (harmonisation shared with crossad/preprocess/eeg_common.py):
   EEG channels only, average reference, band-pass, resample, crop to max_seconds
   -> fixed-length epochs
   -> bad channels: flat (<0.5 uV median peak-to-peak) or median peak-to-peak above
@@ -28,7 +28,7 @@ import pandas as pd
 import yaml
 from mne.time_frequency import psd_array_welch
 
-from crossad.preprocess.prepare_brainlat_eeg import BANDS, ensure_positions, harmonize, load_continuous, region_of
+from crossad.preprocess.eeg_common import BANDS, ensure_positions, harmonize, load_continuous, region_of
 
 mne.set_log_level("ERROR")
 REGIONS = ("frontal", "central", "temporal", "posterior")

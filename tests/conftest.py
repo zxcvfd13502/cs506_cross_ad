@@ -1,4 +1,4 @@
-"""Shared synthetic data for the unit tests. No BrainLat / ADNI data is needed."""
+"""Shared synthetic data for the unit tests. No BrainLat data is needed."""
 import numpy as np
 import pandas as pd
 import pytest

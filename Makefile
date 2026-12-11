@@ -91,7 +91,6 @@ export-models:
 
 # ---- 6. HTML reports from the aggregate tables in results/ (no data access needed)
 report:
-	$(RUN) crossad.reports.make_pretrain_report --config $(PRETRAIN) --findings results/pretrain/findings.html
 	$(RUN) crossad.reports.make_eegv2_report    --config $(EEGV2)    --findings results/eegv2/findings.html
 	$(RUN) crossad.final.tables
 

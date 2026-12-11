@@ -29,7 +29,7 @@ import scipy.io
 import yaml
 
 from crossad.paired.paired_audit import eeg_index
-from crossad.preprocess.prepare_brainlat_eeg import data_status, subject_key
+from crossad.preprocess.eeg_common import data_status, subject_key
 
 GROUP_DX = {"1_AD": "AD", "5_HC": "CN"}
 
