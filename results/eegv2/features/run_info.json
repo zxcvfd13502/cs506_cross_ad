@@ -1,0 +1,22 @@
+{
+  "job": "features",
+  "n_paired": 25,
+  "repeats": 10,
+  "outer_folds": 5,
+  "main_variant": "all|site_z|ext|lr",
+  "n_variants": 24,
+  "eeg_pool_by_site_dx": {
+    "AR/AD": 16,
+    "AR/CN": 19,
+    "CL/AD": 19,
+    "CL/CN": 18,
+    "GR/AD": 36,
+    "GR/CN": 29
+  },
+  "mri_pool_n": 404,
+  "mri_near_duplicates_removed": 1,
+  "test_participants_in_pretraining": 0,
+  "runtime_s": 652.8,
+  "python": "3.10.12",
+  "torch": "1.13.1+cu116"
+}

@@ -1,0 +1,119 @@
+{
+ "n_grid_configurations": 24,
+ "selected_vs_mri": {
+  "diff": 0.1242950183106643,
+  "ci95": [
+   0.0051482447470456,
+   0.2553493522049513
+  ],
+  "frac_favoring_a": 0.9815
+ },
+ "selected_vs_brainlat_only": {
+  "diff": 0.0679766070728378,
+  "ci95": [
+   -0.0022695914473702,
+   0.1482045911789284
+  ],
+  "frac_favoring_a": 0.9725
+ },
+ "seven_marker_vs_its_mri": {
+  "diff": 0.075268696820421,
+  "ci95": [
+   -0.0115807345938412,
+   0.1940065735057246
+  ],
+  "frac_favoring_a": 0.9195
+ },
+ "seven_marker_mri_baseline_f1": 0.8376623376623377,
+ "grid_mean_f1_8d_mlp_embedding": 0.8469855750282501,
+ "grid_mean_f1_1d_lr_score": 0.8023021036559946,
+ "mri_errors_per_repeat": 5.3,
+ "errors_fixed_per_repeat": 4.0,
+ "errors_introduced_per_repeat": 0.9,
+ "biomarkers_with_expected_direction": 49,
+ "biomarkers_matching_direction": 45,
+ "biomarkers_ci_excluding_zero": 35,
+ "pooled_d": {
+  "vol_hippocampus": -1.16745048891133,
+  "vol_lateral_ventricle": 0.6917450694349688,
+  "vol_entorhinal": -0.2332714136382429,
+  "theta_alpha_ratio_temporal": 1.0048576338975674,
+  "theta_alpha_ratio_posterior": 0.9673605788790643,
+  "relpow_alpha_posterior": -0.7327961849117545,
+  "peak_alpha_freq": -0.5722224613687811
+ },
+ "attribution_share_eeg": 0.528582621,
+ "attribution_share_hippocampus": 0.096013635,
+ "eeg_residual_effects": [
+  {
+   "eeg_feature": "theta_alpha_ratio_temporal",
+   "r2_explained_by_mri_age": 0.0836159906200558,
+   "d_raw": 1.1190285066979817,
+   "d_raw_ci_low": 0.7116609661351633,
+   "d_raw_ci_high": 1.8948894742739264,
+   "d_residual": 1.111734484171225,
+   "d_residual_ci_low": 0.4068947145664854,
+   "d_residual_ci_high": 1.7090853304598252
+  },
+  {
+   "eeg_feature": "theta_alpha_ratio_posterior",
+   "r2_explained_by_mri_age": 0.1105043279562059,
+   "d_raw": 0.9511156159893952,
+   "d_raw_ci_low": 0.6029253655406706,
+   "d_raw_ci_high": 1.6626829540453174,
+   "d_residual": 0.9918968689371848,
+   "d_residual_ci_low": 0.3367845334931583,
+   "d_residual_ci_high": 1.5633545949938108
+  },
+  {
+   "eeg_feature": "relpow_alpha_posterior",
+   "r2_explained_by_mri_age": 0.1370383323257659,
+   "d_raw": -0.7116438564533916,
+   "d_raw_ci_low": -1.8688593243564704,
+   "d_raw_ci_high": 0.0231088633455966,
+   "d_residual": -0.8689012849497285,
+   "d_residual_ci_low": -1.5756322563956755,
+   "d_residual_ci_high": -0.1224469039463799
+  },
+  {
+   "eeg_feature": "peak_alpha_freq",
+   "r2_explained_by_mri_age": 0.0713526414106361,
+   "d_raw": -0.2937841789298034,
+   "d_raw_ci_low": -1.4598062848630835,
+   "d_raw_ci_high": 0.3741690722096609,
+   "d_residual": -0.4250884753205958,
+   "d_residual_ci_low": -1.3142350345054934,
+   "d_residual_ci_high": 0.2582754778225422
+  },
+  {
+   "eeg_feature": "relpow_theta_global",
+   "r2_explained_by_mri_age": 0.0785806648874316,
+   "d_raw": 1.2273214269287278,
+   "d_raw_ci_low": 0.5975332705517733,
+   "d_raw_ci_high": 2.2948637505378024,
+   "d_residual": 1.1175215364628317,
+   "d_residual_ci_low": 0.373614610913426,
+   "d_residual_ci_high": 1.8880050963921045
+  },
+  {
+   "eeg_feature": "relpow_delta_global",
+   "r2_explained_by_mri_age": 0.0841249361010924,
+   "d_raw": 0.210138617170506,
+   "d_raw_ci_low": -0.566478596599404,
+   "d_raw_ci_high": 1.1240768663656764,
+   "d_residual": 0.4168971230760595,
+   "d_residual_ci_low": -0.3621736912753525,
+   "d_residual_ci_high": 1.1346763342311614
+  },
+  {
+   "eeg_feature": "EEG marker composite",
+   "r2_explained_by_mri_age": 0.1039924878362802,
+   "d_raw": 0.8806929435801331,
+   "d_raw_ci_low": 0.2865633429205655,
+   "d_raw_ci_high": 1.7234914060675928,
+   "d_residual": 0.988629822217162,
+   "d_residual_ci_low": 0.258859017149773,
+   "d_residual_ci_high": 1.5900723296292167
+  }
+ ]
+}

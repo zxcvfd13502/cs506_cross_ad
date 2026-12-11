@@ -1,0 +1,12 @@
+dataset,site,dx,files,excluded_before,processed_ok
+BrainLat,AR,AD,16,0,16
+BrainLat,AR,CN,19,0,19
+BrainLat,AR,FTD,13,0,13
+BrainLat,AR,MS,23,0,23
+BrainLat,CL,AD,19,0,19
+BrainLat,CL,CN,27,9,18
+BrainLat,CL,FTD,6,0,6
+BrainLat,CL,PD,16,0,16
+ds004504,GR,AD,36,0,36
+ds004504,GR,CN,29,0,29
+ds004504,GR,FTD,23,0,23

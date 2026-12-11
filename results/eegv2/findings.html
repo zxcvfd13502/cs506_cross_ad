@@ -1,0 +1,77 @@
+<h2>Findings</h2>
+<div class="box">
+<p><b>EEG on its own is now much stronger.</b> With ds004504 added, the labelled EEG pool grows
+from 72 to 137 recordings and 3 sites, and every encoder does better on its own pool:
+validation macro-F1 0.68–0.74 with all three sites vs 0.58–0.70 BrainLat-only. On the 25 paired
+participants, EEG → LR rises from 0.641 (model 1) to 0.73–0.76 for the logistic-regression
+encoders (best 0.764). The supervised CNN, which never
+saw a paired participant, reaches macro-F1 0.756 and ROC AUC 0.860 from EEG alone with no paired
+fitting. That AUC matches MRI alone (0.849). Part of the gain already appears in the BrainLat-only
+pool, so the common montage and the simpler encoders contribute as well as the extra data.</p>
+
+<p><b>The pre-specified main model did not deliver.</b> Fusion with the main variant
+(<code>all|site_z|ext|lr</code>, a 1-D EEG score) scores 0.799: +0.015 vs MRI alone
+(CI −0.016 to +0.049) and −0.041 vs model 1. A single EEG score next to 8 MRI dimensions
+hardly moves the head's decisions. It fixes 0.7 of MRI's 5.3 errors per repeat. The same holds
+for the CNN score fusions (0.796 and 0.787).</p>
+
+<p><b>Fusing 8-dimensional MLP embeddings consistently works better.</b> All 12 MLP-embedding
+fusions average 0.847 macro-F1, vs 0.802 for the 12 one-dimensional-score fusions. The best is
+<code>all|site_z|bp26|mlp</code> (bigger pool, per-site z-scoring, 26 band-power features):
+macro-F1 <b>0.908 ± 0.026</b>, ROC AUC 0.970. Against MRI alone it gains +0.124
+(95% CI +0.005 to +0.255), the first fusion whose interval excludes zero. Against model 1 it gains
++0.068 (CI −0.002 to +0.148, 97% of bootstrap resamples > 0). It fixes 4.0 of MRI's 5.3 errors per
+repeat and introduces 0.9 new ones. Its neighbours point the same way: per-site CN norms give 0.889,
+no harmonisation 0.873, and BrainLat-only pools 0.837–0.869.</p>
+
+<p><b>Caveat: the best variant is the best of 24, picked on the same 25 test participants.</b>
+It is a strong lead, not yet a result. The next step is to fix it as the main model and confirm it:
+nested selection inside the training folds, several encoder seeds, and ideally new paired data.</p>
+
+<p><b>No help from the extended features or from SSL.</b> The 14 extra features (1/f exponent,
+spectral entropy, wPLI) lower the MLP fusions (e.g. 0.800 vs 0.908 with per-site z-scoring), most
+likely through overfitting. SSL pretraining on 193 recordings, FTD/PD/MS included, learned to
+recognise recordings (pair accuracy ≈ 0.65 vs chance 0.004). After fine-tuning it did not beat the
+supervised CNN: EEG alone 0.718 vs 0.756.</p>
+</div>
+
+<h3>Biological interpretation (section 6)</h3>
+<div class="box">
+<p><b>Seven textbook markers do as well as the best black-box model.</b> MRI: hippocampus,
+entorhinal cortex, lateral ventricles. EEG: temporal and posterior θ/α ratio, posterior α power,
+peak α frequency. These were fixed in advance, each modality was trained only on its pool, and
+the two log-odds were simply added, with no paired fitting. The result is macro-F1 <b>0.913 ± 0.023</b>
+(ROC AUC 0.937), the same as the exploratory best MLP fusion (0.908; Δ +0.005, CI −0.107 to +0.109).
+This is the most honest strong number so far: no paired label was used to choose or fit anything.
+It beats MRI alone (+0.129, CI +0.021 to +0.250). Against its own MRI half, the same three MRI
+markers alone (0.838), the gain from adding EEG is +0.075 (CI −0.012 to +0.194, 92% of resamples > 0).
+That is consistent with EEG helping, but not significant.</p>
+
+<p><b>The markers behave as the AD literature predicts, at every site.</b> In the pools, 45 of
+49 features with an expected direction move that way, 35 of them with a CI excluding zero.
+EEG slowing replicates across AR, CL and Greece: θ/α temporal d = +1.01, posterior +0.97,
+posterior α −0.73, all 3 sites agreeing. The same holds for hippocampal atrophy (d = −1.17,
+age-adjusted, 3 MRI sites) and ventricular enlargement (+0.69). Two markers are the exceptions:
+entorhinal volume is inconsistent across sites (I² = 90%), probably because SynthSeg segments this
+small region poorly, and peak α frequency is heterogeneous (I² = 72%).</p>
+
+<p><b>EEG slowing is largely independent of atrophy, which is why it can help.</b> In the 25
+paired participants, hippocampus, entorhinal and ventricle volume plus age explain only 7–14% of
+the variance of each EEG marker. The AD–CN effect of the EEG composite is unchanged after removing
+atrophy (d 0.88 → 0.99). The one robust structure–function link is that more slowing goes with a
+smaller precuneus (ρ ≈ −0.4 to −0.46, age-adjusted).</p>
+
+<p><b>The people EEG rescues fit the biology.</b> In the best fusion:</p>
+<ul>
+<li>the 3 AD participants it fixes have a <i>normal</i> hippocampus (z +0.26 vs site controls) but
+very strong EEG slowing (θ/α z ≈ +6);</li>
+<li>the 2 controls it fixes have an atrophic-looking hippocampus (z −1.27) but normal EEG;</li>
+<li>the one AD case it breaks is atrophic with normal EEG.</li>
+</ul>
+<p>In other words, EEG helps exactly where structure and function disagree.</p>
+
+<p><b>The black-box MLP is less clean.</b> In the best MLP fusion, EEG features carry 53% of the
+attribution. But apart from hippocampus, the top features (central δ, β power) receive large
+attributions that barely differ between AD and CN. This is another reason to prefer the
+transparent biomarker model as the main model.</p>
+</div>

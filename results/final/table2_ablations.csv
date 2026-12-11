@@ -1,0 +1,12 @@
+variant,macro_f1,macro_f1_sd,roc_auc,source,model_id,delta_f1_vs_full
+Selected CROSS-AD,0.9080529270685732,0.0262083564905733,0.97,results/eegv2/features/metrics_summary.csv,fusion[all|site_z|bp26|mlp],0.0
+Without EEG stream,0.7837579087579087,0.048199947775957,0.8486666666666667,results/eegv2/features/metrics_summary.csv,mri_lr,-0.12429501831066447
+Without MRI stream,0.7284701049131334,0.0550010884781163,0.768,results/eegv2/features/metrics_summary.csv,eeg_lr[all|site_z|bp26|mlp],-0.17958282215543986
+Without pool pretraining (paired MLP),0.7769242043979674,0.0357298583993419,0.8619999999999999,results/paired/metrics_summary.csv,fusion_concat,-0.13112872267060582
+Without external EEG site,0.8694087521673728,0.0668429874283064,0.948,results/eegv2/features/metrics_summary.csv,fusion[brainlat|site_z|bp26|mlp],-0.03864417490120042
+"BrainLat-only, native montage",0.8400763199957353,0.0392114987807544,0.9046666666666668,results/pretrain/metrics_summary.csv,pt_fusion_concat,-0.06797660707283792
+Without per-site normalization,0.8730987361796958,0.062478020578078,0.9506666666666664,results/eegv2/features/metrics_summary.csv,fusion[all|none|bp26|mlp],-0.03495419088887741
+Extended EEG features (+14),0.7999619589112946,0.0550629038410856,0.882,results/eegv2/features/metrics_summary.csv,fusion[all|site_z|ext|mlp],-0.10809096815727859
+Linear EEG encoder (1-D score),0.7992826504562784,0.0603188997098268,0.8926666666666666,results/eegv2/features/metrics_summary.csv,fusion[all|site_z|bp26|lr],-0.10877027661229477
+CNN EEG encoder,0.8163309242090125,0.0465127705598201,0.9126666666666668,results/eegv2/cnn_sup/metrics_summary.csv,cnn_sup_fusion_emb,-0.09172200285956067
+CNN + contrastive SSL,0.8135924868800579,0.0494720217168137,0.91,results/eegv2/cnn_ssl/metrics_summary.csv,cnn_ssl_fusion_emb,-0.0944604401885153

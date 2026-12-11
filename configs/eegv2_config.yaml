@@ -1,0 +1,56 @@
+# CROSS-AD EEG v2: larger EEG pool (BrainLat + OpenNeuro ds004504) on a common 19-channel
+# 10-20 montage, site harmonisation, extended features (job 1, CPU) and raw-epoch CNN
+# encoders (job 2 supervised, job 3 self-supervised pretraining + fine-tuning, GPU).
+# EEG cleaning settings and the paired cohort come from configs/paired_config.yaml; the MRI
+# encoder and its pool come from configs/pretrain_config.yaml, unchanged.
+paired_config: configs/paired_config.yaml
+pretrain_config: configs/pretrain_config.yaml
+
+classes: [CN, AD]
+
+data:
+  ds004504_root: /projectnb/mlresearch/Runkun/ds004504
+  ds004504_groups: {A: AD, C: CN, F: FTD}
+  brainlat_groups: {1_AD: AD, 2_bvFTD: FTD, 3_PD: PD, 4_MS: MS, 5_HC: CN}
+  # common montage: the 19 channels of ds004504. BrainLat (BioSemi 128) is mapped onto it
+  # by inverse-angle weighting of the 3 nearest good electrodes.
+  channels: [Fp1, Fp2, F3, F4, C3, C4, P3, P4, O1, O2, F7, F8, T3, T4, T5, T6, Fz, Cz, Pz]
+  regions:
+    frontal: [Fp1, Fp2, F3, F4, F7, F8, Fz]
+    central: [C3, C4, Cz]
+    temporal: [T3, T4, T5, T6]
+    posterior: [P3, P4, Pz, O1, O2]
+
+paths:
+  work: /projectnb/mlresearch/Runkun/derivatives/eegv2     # participant-level, never in git
+  results: results/eegv2                                    # aggregate tables (git-safe)
+  report_dir: reports                                       # HTML report (in the repo)
+
+features:           # job 1: feature-based encoders
+  pools:            # labelled EEG pretraining pools (CN/AD only)
+    brainlat: [AR, CL]
+    all: [AR, CL, GR]                  # GR = ds004504 (Greece)
+  harmonisation: [none, site_z, site_cn]   # site_z: per-site z-score (CN+AD rows); site_cn: per-site CN norms
+  feature_sets: [bp26, ext]            # bp26 = the 26 features of model 1; ext adds 14
+  encoders: [mlp, lr]                  # mlp = model-1 encoder; lr = L2 logistic regression
+  lr_C: [0.01, 0.1, 1.0]               # tuned on a stratified 20% validation split of the pool
+  main_variant: all|site_z|ext|lr      # fixed before running: bigger pool + site harmonisation
+
+cnn:
+  # all 25 paired participants are excluded from CNN training, so one CNN ensemble serves
+  # every outer split and all 10 x 5 splits can be scored
+  repeats: 10
+  n_seeds: 10                          # ensemble size (different init + validation split)
+  emb_dim: 8
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.01
+  max_epochs: 60                       # passes over the epoch pool (early stopping on val)
+  patience: 8
+  val_fraction: 0.15                   # participant-level validation split of the pool
+  ssl:
+    steps: 10000                       # contrastive steps, 2 epochs x batch_recordings each
+    batch_recordings: 128
+    temperature: 0.1
+    lr: 0.001
+    finetune_lr: 0.0003
