@@ -1,0 +1,45 @@
+{
+  "job": "cnn_sup",
+  "repeats": 10,
+  "n_seeds": 10,
+  "smoke": false,
+  "cnn_pool_n": 112,
+  "cnn_pool_by_site_dx": {
+    "AR/AD": 16,
+    "AR/CN": 19,
+    "CL/AD": 4,
+    "CL/CN": 8,
+    "GR/AD": 36,
+    "GR/CN": 29
+  },
+  "ssl_pool_n": 0,
+  "ssl_pool_by_dx": {},
+  "n_epochs_bank": 31098,
+  "paired_in_cnn_training": 0,
+  "val_auc_mean": 0.8041666666666666,
+  "val_macro_f1_mean": 0.7450639466312842,
+  "paired25_auc_ensemble_score": 0.86,
+  "params": 81370,
+  "config": {
+    "repeats": 10,
+    "n_seeds": 10,
+    "emb_dim": 8,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "max_epochs": 60,
+    "patience": 8,
+    "val_fraction": 0.15,
+    "ssl": {
+      "steps": 10000,
+      "batch_recordings": 128,
+      "temperature": 0.1,
+      "lr": 0.001,
+      "finetune_lr": 0.0003
+    }
+  },
+  "device": "NVIDIA L40S",
+  "python": "3.10.12",
+  "torch": "1.13.1+cu116",
+  "runtime_s": 365.5
+}

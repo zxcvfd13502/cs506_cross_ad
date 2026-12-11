@@ -1,0 +1,10 @@
+method,input,macro_f1,macro_f1_sd,roc_auc,source,model_id
+Demographics only,Age + sex,0.4751937092004558,0.0435485515672957,0.4933333333333333,results/paired/metrics_summary.csv,logreg_age_sex
+MRI only (pretrained encoder + LR),MRI,0.7837579087579087,0.048199947775957,0.8486666666666667,results/eegv2/features/metrics_summary.csv,mri_lr
+EEG only (raw EEG CNN),EEG,0.7564935064935063,0.0,0.86,results/eegv2/cnn_sup/metrics_summary.csv,cnn_sup_eeg_head
+Early fusion (paired-only MLP),EEG + MRI,0.7769242043979674,0.0357298583993419,0.8619999999999999,results/paired/metrics_summary.csv,fusion_concat
+Linear feature fusion,EEG + MRI,0.8028244903244903,0.0393466667052409,0.8833333333333334,results/eegv2/interpret/metrics_summary.csv,lin_fusion
+Score-level fusion,EEG + MRI,0.7992826504562784,0.0603188997098268,0.8926666666666666,results/eegv2/features/metrics_summary.csv,fusion[all|site_z|bp26|lr]
+CNN-embedding fusion,EEG + MRI,0.8163309242090125,0.0465127705598201,0.9126666666666668,results/eegv2/cnn_sup/metrics_summary.csv,cnn_sup_fusion_emb
+CROSS-AD (selected pretrain-then-fuse),EEG + MRI,0.9080529270685732,0.0262083564905733,0.97,results/eegv2/features/metrics_summary.csv,fusion[all|site_z|bp26|mlp]
+CROSS-AD (seven-marker variant),EEG + MRI,0.9129310344827588,0.0231406804876064,0.9366666666666668,results/eegv2/interpret/metrics_summary.csv,bio_fusion_nofit

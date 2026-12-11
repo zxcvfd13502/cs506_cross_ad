@@ -68,3 +68,17 @@ results/pretrain/,results,"Aggregate metrics, comparisons, encoder summary, pool
 reports/pretrain_fusion_report.html,report,Pretrain-then-fuse run report (HTML),6 report,,BrainLat (aggregate),no,yes,Aggregate statistics; cite BrainLat
 reports/two_channel_report.pdf,report,Progress report: two-channel EEG + MRI model vs single-channel models (PDF),6 report,,BrainLat (aggregate),no,yes,Aggregate statistics; cite BrainLat and ADNI acknowledgment
 docs/CS506_proposal_October.pptx,document,Project proposal slides (October),,,,no,yes,Own slides
+Makefile,build,install / test / data / features / train / interpret / report / all targets,all,,,no,yes,Own code
+requirements.txt,build,Pinned Python dependencies (Python 3.10),all,,,no,yes,Own code
+pytest.ini,test,pytest settings for the unit tests,test,,,no,yes,Own code
+.github/workflows/tests.yml,test,GitHub Actions: make install && make test on every push / pull request,test,,,no,yes,Own code
+"tests/test_*.py, tests/conftest.py",test,"Unit tests on synthetic data: CV splits, leakage guard, model shapes, EEG features, smoke run",test,,synthetic,no,yes,Own code; no real data
+crossad/eegv2/*.py,code,"EEG v2: common montage + features, 24-variant grid, CNN / SSL encoders, complementarity, interpretation",3-5,,,no,yes,Own code
+crossad/reports/make_eegv2_report.py,code,EEG v2 HTML report generator (aggregate tables only),6 report,,,no,yes,Own code; single-person case groups are shown as counts only
+configs/eegv2_config.yaml,config,EEG v2 settings and paths,all,,,no,yes,Own config
+jobs/eegv2_run.qsub,job,BU SCC batch job for the EEG v2 run,all,,,no,yes,Own code
+results/eegv2/,results,"EEG v2 aggregate tables: metrics per repeat, bootstrap comparisons, confusion matrices, encoder logs, meta-analysis, attribution",4-5,,BrainLat + ds004504 (aggregate),no,yes,Aggregate only; participant IDs removed (duplicate-scan note reports a count)
+"<work>/eegv2/interpret/case_groups.csv, cases_anonymised.csv",results,EEG v2 case review: per-participant and small-group values,5,,BrainLat (derived per subject),yes,no,"Single-person groups are per-participant derived data; kept in paths.work, listed in .gitignore"
+reports/eegv2_fusion_report.html,report,"EEG v2 fusion report (HTML, interactive tooltips)",6 report,,BrainLat + ds004504 (aggregate),no,yes,Aggregate statistics; single-person case rows shown as counts only; cite BrainLat and ds004504
+reports/final/figures/*.png,report,Figures of the final README report,6 report,,BrainLat + ds004504 (aggregate),no,yes,Aggregate statistics
+Final/CS506_CROSS-AD_final_presentation.pdf / .pptx,document,Final presentation slides,,,,no,no,Excluded in .gitignore by the authors' choice

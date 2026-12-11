@@ -1,0 +1,25 @@
+{
+  "repeats": 10,
+  "rebuilt_best_mlp_max_abs_dp": 1.1102230246251565e-16,
+  "attribution_rank_stability_spearman_mean": 0.7304018222906483,
+  "attribution_modality_share": {
+    "EEG": 0.5285826325416565,
+    "MRI": 0.4714173376560211
+  },
+  "mri_markers": [
+    "vol_hippocampus",
+    "vol_entorhinal",
+    "vol_lateral_ventricle"
+  ],
+  "eeg_markers": [
+    "theta_alpha_ratio_temporal",
+    "theta_alpha_ratio_posterior",
+    "relpow_alpha_posterior",
+    "peak_alpha_freq"
+  ],
+  "paired_age_by_dx": {
+    "AD": 77.6,
+    "CN": 74.4
+  },
+  "runtime_s": 223.7
+}

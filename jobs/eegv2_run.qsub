@@ -1,0 +1,31 @@
+#!/bin/bash -l
+# CROSS-AD EEG v2 (final model): EEG prep on the common montage, then job 1 (CPU feature grid)
+# and jobs 2-3 (CNN supervised / SSL, one GPU each) in parallel, then the complementarity
+# table, the biological interpretation and the HTML report. ~35 min on 8 cores + 2 GPUs.
+# Needs the outputs of paired_features.qsub, paired_train.qsub and the pretrain-then-fuse run.
+# Submit from the repo root:   qsub jobs/eegv2_run.qsub
+#$ -P mlresearch
+#$ -N eegv2
+#$ -l h_rt=03:00:00
+#$ -pe omp 8
+#$ -l gpus=2
+#$ -l gpu_c=7.0
+#$ -j y
+
+module load python3/3.10.12 pytorch/1.13.1
+export PYTHONUNBUFFERED=1
+cd "${SGE_O_WORKDIR:-$PWD}"     # repo root
+set -e
+C=configs/eegv2_config.yaml
+mkdir -p logs
+OMP_NUM_THREADS=1 python -m crossad.eegv2.prepare --config $C --jobs 8
+OMP_NUM_THREADS=1 python -m crossad.eegv2.features_train --config $C --jobs 4 > logs/eegv2_features.log 2>&1 &
+P1=$!
+OMP_NUM_THREADS=2 python -m crossad.eegv2.cnn --config $C --mode supervised --device cuda:0 > logs/eegv2_cnn_sup.log 2>&1 &
+P2=$!
+OMP_NUM_THREADS=2 python -m crossad.eegv2.cnn --config $C --mode ssl --device cuda:1 > logs/eegv2_cnn_ssl.log 2>&1 &
+P3=$!
+wait $P1 $P2 $P3
+python -m crossad.eegv2.complementarity --config $C
+OMP_NUM_THREADS=1 python -m crossad.eegv2.interpret --config $C --jobs 8
+python -m crossad.reports.make_eegv2_report --config $C --findings results/eegv2/findings.html

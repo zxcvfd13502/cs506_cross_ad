@@ -4,35 +4,39 @@
 /*
 !/.gitignore
 !/README.md
+!/Makefile
+!/requirements.txt
+!/pytest.ini
+!/.github/
 !/crossad/
 !/configs/
 !/jobs/
 !/tests/
 !/docs/
 !/reports/
+!/models/
 
 # ds004504 (OpenNeuro, CC0) derived tables only
 !/processed/
 /processed/*
-!/processed/ds004504/
-/processed/ds004504/*
-!/processed/ds004504/eeg_features.csv
-!/processed/ds004504/eeg_inventory.csv
 !/processed/ds004504_verification.csv
 
 # aggregate results only. Participant-level manifests, features, splits and predictions
 # are written to paths.work in configs/*.yaml (/projectnb/.../derivatives), outside the repo.
 !/results/
 /results/*
-!/results/option1/
-/results/option1/*
-!/results/option1/summary.csv
-!/results/option1/per_repeat_scores.csv
-!/results/option1/hyperparameters.csv
 !/results/paired/
 !/results/pretrain/
+!/results/eegv2/
+!/results/final/
 
 # never
+# single-person group means from the EEG v2 case review (written to paths.work)
+case_groups.csv
+cases_anonymised.csv
+.venv/
+logs/
+.pytest_cache/
 oof_predictions.csv
 splits.csv
 .synapseConfig
