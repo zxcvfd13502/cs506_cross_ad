@@ -3,7 +3,7 @@
 **Runkun Guo and Aoming Liu**  
 Boston University · CS 506: Tools for Data Science · Fall 2026
 
-**Final presentation:** <!-- Replace this placeholder with the YouTube URL before submission. --> YouTube link to be added.
+**Final presentation:** https://www.youtube.com/watch?v=-ttT4ZuS_nU.
 
 ## Quick start and reproducibility
 
