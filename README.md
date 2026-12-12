@@ -334,6 +334,11 @@ To contribute, create a branch, run `make test` before opening a pull request, u
 17. Varoquaux G. Cross-validation failure: small sample sizes lead to
     large error bars. *NeuroImage* 180, 68–77 (2018).
 
+## AI Usage Declaration
+
+Generative AI tools (ChatGPT and Claude) were used to assist with code development, debugging, documentation, and manuscript editing. The authors take full responsibility for the methodology, experimental results, interpretations, and final content of this project.
+
+
 ## Acknowledgments
 
 Data used in the October prototype were obtained from the Alzheimer’s
